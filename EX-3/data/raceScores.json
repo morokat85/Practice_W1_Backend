@@ -1,23 +1,17 @@
 [
   {
-    "participant_id": "participant1",
+    "participantId": "participant1",
     "sport": "swim",
-    "time": {
-      "_totalSeconds": 150
-    }
+    "totalSeconds": 150
   },
   {
-    "participant_id": "participant1",
+    "participantId": "participant1",
     "sport": "run",
-    "time": {
-      "_totalSeconds": 105
-    }
+    "totalSeconds": 105
   },
   {
-    "participant_id": "participant2",
+    "participantId": "participant2",
     "sport": "swim",
-    "time": {
-      "_totalSeconds": 195
-    }
+    "totalSeconds": 195
   }
 ]

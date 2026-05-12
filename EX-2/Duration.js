@@ -19,6 +19,7 @@ class Duration {
    */
   constructor(seconds = 0) {
      // YOUR CODE
+     this._totalSeconds = seconds;
   }
 
   /**
@@ -29,6 +30,7 @@ class Duration {
    */
   static fromMinutesAndSeconds(minutes = 0, seconds = 0) {
      // YOUR CODE
+     return new Duration(minutes * 60 + seconds);
   }
 
   /**
@@ -37,12 +39,18 @@ class Duration {
    * @returns {Duration} A new Duration representing the sum.
    */
   plus = (other) => {
-         // YOUR CODE
+     // YOUR CODE
+      return new Duration(
+        this._totalSeconds + other._totalSeconds
+     );
   };
 
   // YOUR COMMENT
   minus = (other) => {
-         // YOUR CODE
+     // YOUR CODE
+        return new Duration(
+        this._totalSeconds - other._totalSeconds
+     );
   };
 
   /**
@@ -50,6 +58,10 @@ class Duration {
    * @returns {string} The formatted duration string.
    */
   toString = () => {
-        // YOUR CODE
+     // YOUR CODE
+     const minutes = Math.floor(this._totalSeconds / 60);
+     const seconds = this._totalSeconds % 60;
+     return `${minutes}m ${seconds}s`;
   };
 }
+export { Duration };

@@ -1,3 +1,4 @@
+import fs from "fs";
 
 import { Duration } from "../model/Duration.js";
 import { RaceResult } from "../model/RaceResult.js";
@@ -6,6 +7,7 @@ import { RaceResult } from "../model/RaceResult.js";
  * This class handle the race results management system.
  */
 export class RaceResultsService {
+
   /**
    * The list of race results.
    * @type {Array<RaceResult>}
@@ -19,10 +21,10 @@ export class RaceResultsService {
 
   /**
    * Adds a new race result to the race list.
-   * @param {RaceResult} result - The prace result.
+   * @param {RaceResult} result - The race result.
    */
   addRaceResult(result) {
-    // TODO
+    this._raceResults.push(result);
   }
 
   /**
@@ -30,7 +32,17 @@ export class RaceResultsService {
    * @param {string} filePath - The path to the file where data should be saved.
    */
   saveToFile(filePath) {
-    // TODO
+
+    const data = this._raceResults.map(result => ({
+      participantId: result.participantId,
+      sport: result.sport,
+      totalSeconds: result.duration._totalSeconds
+    }));
+
+    fs.writeFileSync(
+      filePath,
+      JSON.stringify(data, null, 2)
+    );
   }
 
   /**
@@ -39,7 +51,28 @@ export class RaceResultsService {
    * @returns {boolean} True if loading was successful, false otherwise.
    */
   loadFromFile(filePath) {
-    // TODO
+
+    try {
+
+      const data = fs.readFileSync(filePath, "utf-8");
+
+      const parsedData = JSON.parse(data);
+
+      this._raceResults = parsedData.map(item =>
+        new RaceResult(
+          item.participantId,
+          item.sport,
+          new Duration(item.totalSeconds)
+        )
+      );
+
+      return true;
+
+    } catch (error) {
+
+      console.log(error);
+      return false;
+    }
   }
 
   /**
@@ -49,7 +82,14 @@ export class RaceResultsService {
    * @returns {Duration|null} Duration if found, else null.
    */
   getTimeForParticipant(participantId, sport) {
-       // TODO
+
+    const result = this._raceResults.find(
+      r =>
+        r.participantId === participantId &&
+        r.sport === sport
+    );
+
+    return result ? result.duration : null;
   }
 
   /**
@@ -58,6 +98,21 @@ export class RaceResultsService {
    * @returns {Duration|null} The total Duration object if found, otherwise null.
    */
   getTotalTimeForParticipant(participantId) {
-        // TODO
+
+    const results = this._raceResults.filter(
+      r => r.participantId === participantId
+    );
+
+    if (results.length === 0) {
+      return null;
+    }
+
+    let total = new Duration(0);
+
+    for (const result of results) {
+      total = total.plus(result.duration);
+    }
+
+    return total;
   }
 }
